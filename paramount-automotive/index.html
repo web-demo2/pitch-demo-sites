@@ -3,301 +3,994 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paramount Automotive - Premium Auto Service</title>
-    <meta name="description" content="Top rated auto repair and service at Paramount Automotive. Check out our 5-star reviews!">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <title>Paramount Automotive - Certified Auto Repair & Maintenance</title>
+    <meta name="description" content="Looking for trusted auto repair in Topeka? Visit Paramount Automotive. Professional mechanics, honest pricing, and 5-star service. Call (785) 438-7308 today!">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
         :root {
+            --bg-dark: #070a13;
+            --bg-card: rgba(17, 24, 39, 0.6);
+            --bg-glass: rgba(13, 20, 35, 0.8);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(59, 130, 246, 0.25);
             --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --bg-color: #0f172a;
-            --text-main: #f8fafc;
+            --primary-light: #60a5fa;
+            --primary-glow: rgba(37, 99, 235, 0.15);
+            --accent-gold: #f59e0b;
+            --text-light: #f8fafc;
             --text-muted: #94a3b8;
-            --glass-bg: rgba(30, 41, 59, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-dark: #475569;
+            --transition-smooth: all 0.30s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
             overflow-x: hidden;
             line-height: 1.6;
         }
 
-        h1, h2, h3 {
+        h1, h2, h3, h4 {
             font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Background Decorative Gradients */
+        .glow-orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--border-glow) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .orb-1 { top: 10%; left: -100px; }
+        .orb-2 { top: 60%; right: -100px; }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            transition: var(--transition-smooth);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo span {
+            color: var(--primary-light);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+        .nav-phone-btn {
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: var(--text-light) !important;
+            padding: 0.6rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px var(--primary-glow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-phone-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
         }
 
         /* Hero Section */
         .hero {
             position: relative;
-            min-height: 100vh;
+            min-height: 95vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
-            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4)), url('https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=3pGaQxELKEQOMRVULBhAhg&cb_client=search.gws-prod.gps&w=408&h=240&yaw=61.797523&pitch=0&thumbfov=100');
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(to bottom, rgba(7, 10, 19, 0.8), rgba(7, 10, 19, 0.98)), url('https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=3pGaQxELKEQOMRVULBhAhg&cb_client=search.gws-prod.gps&w=408&h=240&yaw=61.797523&pitch=0&thumbfov=100');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
+            z-index: 2;
         }
-
         .hero-content {
-            max-width: 800px;
+            max-width: 900px;
             text-align: center;
             z-index: 10;
-            animation: fadeIn 1.5s ease-out;
         }
-
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid var(--primary-glow);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        .hero-badge .star-icon {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+        .hero-badge span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--primary-light);
+        }
         .hero h1 {
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
             font-weight: 800;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 40%, var(--primary-light) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
         }
-
         .hero p {
-            font-size: 1.25rem;
-            color: #cbd5e1;
-            margin-bottom: 2rem;
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
         }
-
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
         .btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2.25rem;
+            font-size: 1.05rem;
             font-weight: 600;
-            color: #fff;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            border-radius: 50px;
             text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+            border-radius: 12px;
+            transition: var(--transition-smooth);
         }
-
-        .btn:hover {
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+            color: var(--text-light);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+        }
+        .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.5);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            border: 1px solid var(--border-glass);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .feature-item svg {
+            color: var(--primary-light);
+            flex-shrink: 0;
         }
 
-        /* Glassmorphism Sections */
-        .section {
-            padding: 5rem 2rem;
+        /* Quick Info Grid Section */
+        .quick-info-section {
+            margin-top: -5rem;
+            position: relative;
+            z-index: 20;
+            padding: 0 2rem;
+        }
+        .quick-info-grid {
             max-width: 1200px;
             margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
         }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #fff;
-        }
-
-        /* Reviews Carousel */
-        .reviews-container {
-            display: flex;
-            gap: 2rem;
-            overflow-x: auto;
-            padding: 1rem 0 2rem;
-            scrollbar-width: none; /* Firefox */
-        }
-        
-        .reviews-container::-webkit-scrollbar {
-            display: none; /* Chrome */
-        }
-
-        .review-card {
-            min-width: 350px;
-            background: var(--glass-bg);
+        .info-card {
+            background: var(--bg-card);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
+            border: 1px solid var(--border-glass);
             border-radius: 20px;
             padding: 2rem;
             display: flex;
             flex-direction: column;
             gap: 1rem;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: slideIn 1s ease-out both;
+            transition: var(--transition-smooth);
         }
-        
-        .review-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            border-color: rgba(255, 255, 255, 0.2);
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+            box-shadow: 0 10px 30px var(--border-glow);
         }
-
-        .review-card:nth-child(1) { animation-delay: 0.1s; }
-        .review-card:nth-child(2) { animation-delay: 0.3s; }
-        .review-card:nth-child(3) { animation-delay: 0.5s; }
-
-        .reviewer {
+        .info-icon-wrapper {
+            width: 50px;
+            height: 50px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 12px;
             display: flex;
             align-items: center;
-            gap: 1rem;
+            justify-content: center;
+            color: var(--primary-light);
+        }
+        .info-card h3 {
+            font-size: 1.25rem;
+            color: var(--text-light);
+        }
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+        .info-card a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: auto;
+            transition: var(--transition-smooth);
+        }
+        .info-card a:hover {
+            gap: 0.5rem;
         }
 
-        .reviewer img {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--primary);
+        /* Hours Table Styling */
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        .hours-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+        .hours-table td {
+            padding: 0.4rem 0;
+        }
+        .day-name {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .day-hours {
+            text-align: right;
+            color: var(--text-light);
+        }
+        .closed-day .day-hours {
+            color: #ef4444;
+            font-weight: 600;
         }
 
-        .reviewer-info h3 {
-            font-size: 1.1rem;
-            color: #fff;
+        /* Section Global Styles */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
         }
-
-        .stars {
-            color: #fbbf24;
-            font-size: 1.2rem;
-            letter-spacing: 2px;
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
         }
-
-        .review-text {
-            font-style: italic;
+        .section-tag {
+            color: var(--primary-light);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+        .section-title {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        .section-desc {
             color: var(--text-muted);
         }
 
-        /* Map Section */
-        .map-section {
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
+        /* Services Grid Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2.25rem 2rem;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(17, 24, 39, 0.85);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .service-card h4 {
+            font-size: 1.25rem;
+            color: var(--text-light);
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Reviews Section (Carousel Lane) */
+        .reviews-section {
+            background: linear-gradient(180deg, transparent, rgba(13, 20, 35, 0.4), transparent);
+            padding: 6rem 0;
+            overflow: hidden;
+            width: 100%;
+        }
+        .reviews-lane-wrapper {
+            position: relative;
+            padding: 0 2rem;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+        .reviews-carousel {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1.5rem 0.5rem;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+        }
+        .reviews-carousel::-webkit-scrollbar {
+            display: none;
+        }
+        .review-card {
+            min-width: 320px;
+            max-width: 400px;
+            width: 85vw;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
             border-radius: 20px;
             padding: 2rem;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+            box-shadow: 0 10px 30px var(--border-glow);
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+        .reviewer-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-light);
+            background: #1e293b;
+        }
+        .reviewer-meta {
+            display: flex;
+            flex-direction: column;
+        }
+        .reviewer-name {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        .review-stars {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-top: 0.15rem;
+        }
+        .google-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: var(--text-muted);
+        }
+        .google-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            opacity: 0.4;
+        }
+        .review-body {
+            font-style: italic;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
             margin-top: 2rem;
-            text-align: center;
+        }
+        .control-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .control-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
         }
 
-        .map-container {
-            border-radius: 15px;
+        /* Maps Direction / Visit Us Section */
+        .map-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
             overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
             margin-top: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            height: 400px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
         }
-
-        iframe {
+        @media(min-width: 900px) {
+            .map-section {
+                grid-template-columns: 450px 1fr;
+            }
+        }
+        .map-details {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .map-details h3 {
+            font-size: 2rem;
+            color: var(--text-light);
+        }
+        .map-details p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .map-container {
+            min-height: 350px;
+            height: 100%;
+            width: 100%;
+            background: #111827;
+        }
+        .map-container iframe {
             width: 100%;
             height: 100%;
             border: 0;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
+            filter: grayscale(0.1) invert(0.9) contrast(1.2);
+            opacity: 0.85;
         }
 
         /* Footer */
         footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--glass-border);
-            margin-top: 4rem;
+            background: #04060b;
+            border-top: 1px solid var(--border-glass);
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-brand {
+            max-width: 350px;
+        }
+        .footer-brand p {
             color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        .footer-links {
+            display: flex;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+        .footer-col h5 {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+        }
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+        .footer-col a:hover {
+            color: var(--text-light);
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Keyframes */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+        }
+
+        /* Responsiveness adjustments */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* simple hidden links for clean pitch demo */
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-features {
+                gap: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <section class="hero">
+    <!-- Glow Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Navigation Header -->
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-light);"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                Paramount Automotive
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:(785) 438-7308" class="nav-phone-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call (785) 438-7308
+                </a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
         <div class="hero-content">
-            <h1>Paramount Automotive</h1>
-            <p>Your Trusted Local Auto Experts. Rated 4.9/5 by our community.</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Paramount%20Automotive&query_place_id=ChIJJ6s8zC0Dv4cRU_-9FD1ORh4" target="_blank" class="btn">Get Directions</a>
+            <div class="hero-badge">
+                <span class="star-icon">★</span>
+                <span>TRUSTED LOCAL AUTO REPAIR</span>
+            </div>
+            <h1>Premium Auto Care,<br>Honest Service.</h1>
+            <p>Your certified neighborhood mechanics in Topeka. Experience reliable vehicle diagnostics, repairs, and preventative maintenance backed by 4.9-star Google reviews.</p>
+            <div class="hero-ctas">
+                <a href="tel:(785) 438-7308" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call (785) 438-7308
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C10.3 20.3 4 14.5 4 10a8 8 0 1 1 16 0c0 4.5-6.3 10.3-8 11.7z"/></svg>
+                    Get Directions
+                </a>
+            </div>
+            <div class="hero-features">
+                <div class="feature-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Certified Technicians
+                </div>
+                <div class="feature-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Warranty on All Work
+                </div>
+                <div class="feature-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Fair & Transparent Pricing
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="section">
-        <h2 class="section-title">What Our Customers Say</h2>
-        <div class="reviews-container">
+    <!-- Quick Info Cards -->
+    <section class="quick-info-section">
+        <div class="quick-info-grid">
+            <!-- Card 1: Phone -->
+            <div class="info-card">
+                <div class="info-icon-wrapper">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <h3>Phone Number</h3>
+                <p>Call or text to schedule an appointment, get updates, or request a quick quote.</p>
+                <a href="tel:(785) 438-7308">
+                    (785) 438-7308
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+
+            <!-- Card 2: Address -->
+            <div class="info-card">
+                <div class="info-icon-wrapper">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C10.3 20.3 4 14.5 4 10a8 8 0 1 1 16 0c0 4.5-6.3 10.3-8 11.7z"/></svg>
+                </div>
+                <h3>Our Location</h3>
+                <p>3710 SW South Park Ave, Topeka, KS 66609</p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=3710%20SW%20South%20Park%20Ave,%20Topeka,%20KS%2066609" target="_blank">
+                    Get Turn-by-Turn Directions
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+
+            <!-- Card 3: Hours -->
+            <div class="info-card">
+                <div class="info-icon-wrapper">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h3>Operating Hours</h3>
+                <table class='hours-table'><tr ><td class='day-name'>Monday</td><td class='day-hours'>7 AM to 5:30 PM</td></tr><tr ><td class='day-name'>Tuesday</td><td class='day-hours'>7 AM to 5:30 PM</td></tr><tr ><td class='day-name'>Wednesday</td><td class='day-hours'>7 AM to 5:30 PM</td></tr><tr ><td class='day-name'>Thursday</td><td class='day-hours'>7 AM to 5:30 PM</td></tr><tr ><td class='day-name'>Friday</td><td class='day-hours'>7 AM to 5:30 PM</td></tr><tr class='closed-day'><td class='day-name'>Saturday</td><td class='day-hours'>Closed</td></tr><tr class='closed-day'><td class='day-name'>Sunday</td><td class='day-hours'>Closed</td></tr></table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Showcase -->
+    <section class="section" id="services">
+        <div class="section-header">
+            <span class="section-tag">SERVICES</span>
+            <h2 class="section-title">Professional Auto Services</h2>
+            <p class="section-desc">Our ASE-certified mechanics handle everything from routine filter and fluid replacements to complex engine diagnostics and repairs.</p>
+        </div>
+        <div class="services-grid">
+            <!-- Diagnostics -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 19.1 2.9-2.9"/><path d="M8.5 8.5a3.5 3.5 0 1 1 7 0"/></svg>
+                </div>
+                <h4>Engine Diagnostics</h4>
+                <p>Advanced scanning tools to identify check engine light issues, electrical gremlins, and performance anomalies quickly.</p>
+            </div>
+            <!-- Brakes -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                </div>
+                <h4>Brake Service & Repair</h4>
+                <p>Complete inspections and replacement of brake pads, rotors, calipers, and master cylinders to keep your stops short and secure.</p>
+            </div>
+            <!-- Oil & Maintenance -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 5-5-3-5 3v14l5 3 5-3V5z"/></svg>
+                </div>
+                <h4>Lube, Oil & Filter</h4>
+                <p>High-quality synthetic and conventional oil changes combined with fresh filters and a multi-point inspection to extend engine life.</p>
+            </div>
+            <!-- Suspension & Alignment -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                </div>
+                <h4>Wheel Alignment & Tires</h4>
+                <p>Precise tire mounting, balancing, rotations, and full wheel alignment checks to maximize traction and tire durability.</p>
+            </div>
+            <!-- Cooling & Heating -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12 2.1 12.3a10.1 10.1 0 0 0 0 .1h19.8c.1 0 0-10.1-9.9-10.1z"/></svg>
+                </div>
+                <h4>AC & Heating Repair</h4>
+                <p>Inspection and recharging of climate systems, replacing compressors, and repairing heaters for comfortable drives year-round.</p>
+            </div>
+            <!-- Steering & Suspension -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h4>Steering & Suspension</h4>
+                <p>Replacing worn struts, shock absorbers, tie rod ends, and ball joints to restore your vehicle's factory ride and responsiveness.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-header">
+            <span class="section-tag">TESTIMONIALS</span>
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-desc">Real 5-star feedback from actual Google Maps reviews left by our local community.</p>
+        </div>
+        
+        <div class="reviews-lane-wrapper">
+            <div class="reviews-carousel" id="carousel">
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://lh3.googleusercontent.com/a-/ALV-UjWIOjTJn_X94R4QjMg4esuVbQUpkU8CK2ZgsABndplK3fK35jScew=s1920-c-rp-mo-br100" alt="Mike S" class="reviewer-img" onerror="this.src='https://ui-avatars.com/api/?name=Mike S&background=2563eb&color=fff'">
+                        <div class="reviewer-meta">
+                            <h4 class="reviewer-name">Mike S</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                        <span class="google-badge">
+                            <svg viewBox="0 0 24 24" class="google-icon"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114A5.94 5.94 0 018 12.57c0-3.3 2.64-5.97 5.99-5.97 1.543 0 2.96.578 4.053 1.536l3.155-3.155C19.29 3.14 16.79 2 13.99 2 8.1 2 3.3 6.8 3.3 12.68c0 5.88 4.8 10.68 10.69 10.68 6.13 0 10.19-4.3 10.19-10.37 0-.69-.06-1.35-.18-1.995H12.24z"/></svg>
+                        </span>
+                    </div>
+                    <p class="review-body">"Quality service at a fair price"</p>
+                </div>
             
-            <div class="review-card">
-                <div class="reviewer">
-                    <img src="https://lh3.googleusercontent.com/a-/ALV-UjWIOjTJn_X94R4QjMg4esuVbQUpkU8CK2ZgsABndplK3fK35jScew=s1920-c-rp-mo-br100" alt="Mike S">
-                    <div class="reviewer-info">
-                        <h3>Mike S</h3>
-                        <div class="stars">★★★★★</div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://lh3.googleusercontent.com/a-/ALV-UjV3Yc41iwxDEyx5hO1HagKcowdLTmnK24sEejslVwYniOFpevLk=s1920-c-rp-mo-ba12-br100" alt="larry wall" class="reviewer-img" onerror="this.src='https://ui-avatars.com/api/?name=larry wall&background=2563eb&color=fff'">
+                        <div class="reviewer-meta">
+                            <h4 class="reviewer-name">larry wall</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                        <span class="google-badge">
+                            <svg viewBox="0 0 24 24" class="google-icon"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114A5.94 5.94 0 018 12.57c0-3.3 2.64-5.97 5.99-5.97 1.543 0 2.96.578 4.053 1.536l3.155-3.155C19.29 3.14 16.79 2 13.99 2 8.1 2 3.3 6.8 3.3 12.68c0 5.88 4.8 10.68 10.69 10.68 6.13 0 10.19-4.3 10.19-10.37 0-.69-.06-1.35-.18-1.995H12.24z"/></svg>
+                        </span>
                     </div>
+                    <p class="review-body">"Great ,honest repair on my Toyota Hilander."</p>
                 </div>
-                <p class="review-text">"Quality service at a fair price"</p>
-            </div>
-
-            <div class="review-card">
-                <div class="reviewer">
-                    <img src="https://lh3.googleusercontent.com/a-/ALV-UjV3Yc41iwxDEyx5hO1HagKcowdLTmnK24sEejslVwYniOFpevLk=s1920-c-rp-mo-ba12-br100" alt="larry wall">
-                    <div class="reviewer-info">
-                        <h3>larry wall</h3>
-                        <div class="stars">★★★★★</div>
+            
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://lh3.googleusercontent.com/a-/ALV-UjVb-Kt13M1l20Qkfx_-D87dQ-23DRjWK-MgGcPLfK2EWgxRMc6n=s1920-c-rp-mo-br100" alt="Whitney Provencher" class="reviewer-img" onerror="this.src='https://ui-avatars.com/api/?name=Whitney Provencher&background=2563eb&color=fff'">
+                        <div class="reviewer-meta">
+                            <h4 class="reviewer-name">Whitney Provencher</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                        <span class="google-badge">
+                            <svg viewBox="0 0 24 24" class="google-icon"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114A5.94 5.94 0 018 12.57c0-3.3 2.64-5.97 5.99-5.97 1.543 0 2.96.578 4.053 1.536l3.155-3.155C19.29 3.14 16.79 2 13.99 2 8.1 2 3.3 6.8 3.3 12.68c0 5.88 4.8 10.68 10.69 10.68 6.13 0 10.19-4.3 10.19-10.37 0-.69-.06-1.35-.18-1.995H12.24z"/></svg>
+                        </span>
                     </div>
+                    <p class="review-body">"Jerry has been my mechanic for several years now. I refer all friends and family to Paramount when they ask for a good mechanic. He is honest, hardworking and reliable! If you need a good mechanic go to Jerry!! 😉"</p>
                 </div>
-                <p class="review-text">"Great ,honest repair on my Toyota Hilander."</p>
+            
             </div>
-
-            <div class="review-card">
-                <div class="reviewer">
-                    <img src="https://lh3.googleusercontent.com/a-/ALV-UjVb-Kt13M1l20Qkfx_-D87dQ-23DRjWK-MgGcPLfK2EWgxRMc6n=s1920-c-rp-mo-br100" alt="Whitney Provencher">
-                    <div class="reviewer-info">
-                        <h3>Whitney Provencher</h3>
-                        <div class="stars">★★★★★</div>
-                    </div>
-                </div>
-                <p class="review-text">"Jerry has been my mechanic for several years now. I refer all friends and family to Paramount when they ask for a good mechanic. He is honest, hardworking and reliable! If you need a good mechanic go to Jerry!! 😉"</p>
+            <div class="carousel-controls">
+                <button class="control-btn" id="prev-btn" aria-label="Previous Review">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="control-btn" id="next-btn" aria-label="Next Review">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
             </div>
-
         </div>
     </section>
 
-    <section class="section">
+    <!-- Find Us & Map Section -->
+    <section class="section" id="contact">
+        <div class="section-header">
+            <span class="section-tag">FIND US</span>
+            <h2 class="section-title">Visit Our Shop</h2>
+            <p class="section-desc">We are conveniently located in Topeka. Open the map below to get turn-by-turn driving directions from your location.</p>
+        </div>
         <div class="map-section">
-            <h2>Find Us Here</h2>
-            <p style="color: var(--text-muted); margin-top: 0.5rem;">3710 SW South Park Ave, Topeka, KS 66609</p>
+            <div class="map-details">
+                <h3>Get Directions</h3>
+                <p>Need directions to our facility? Click the button below to open Google Maps for step-by-step navigation directly to our door.</p>
+                <p style="font-weight: 600; color: var(--text-light);">3710 SW South Park Ave, Topeka, KS 66609</p>
+                <p style="color: var(--text-muted);">Phone: <a href="tel:(785) 438-7308" style="color: var(--primary-light); text-decoration: none; font-weight: 500;">(785) 438-7308</a></p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=3710%20SW%20South%20Park%20Ave,%20Topeka,%20KS%2066609" target="_blank" class="btn btn-primary" style="margin-top: 1rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                    Open Google Maps Directions
+                </a>
+            </div>
             <div class="map-container">
-                <iframe src="https://maps.google.com/maps?q=3710%20SW%20South%20Park%20Ave,%20Topeka,%20KS%2066609&t=&z=13&ie=UTF8&iwloc=&output=embed" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://maps.google.com/maps?q=3710%20SW%20South%20Park%20Ave,%20Topeka,%20KS%2066609&t=&z=14&ie=UTF8&iwloc=&output=embed" frameborder="0" allowfullscreen></iframe>
             </div>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Paramount Automotive. All rights reserved.</p>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-light);"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        Paramount Automotive
+                    </a>
+                    <p>Providing premier, honest, and certified automotive repair services to the Topeka area. We treat your car like our own.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h5>Navigation</h5>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#reviews">Reviews</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Contact</h5>
+                        <ul>
+                            <li><a href="tel:(785) 438-7308">Phone: (785) 438-7308</a></li>
+                            <li><span style="color: var(--text-muted); font-size: 0.9rem;">3710 SW South Park Ave, Topeka, KS 66609</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Paramount Automotive. All rights reserved.</p>
+                <p>Designed for Excellence</p>
+            </div>
+        </div>
     </footer>
 
+    <!-- JavaScript Carousel Functionality -->
     <script>
-        // Micro-animations for scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = 1;
-                    entry.target.style.transform = 'translateY(0)';
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('carousel');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            if (carousel && prevBtn && nextBtn) {
+                const scrollAmount = 350;
+
+                prevBtn.addEventListener('click', () => {
+                    carousel.scrollBy({
+                        left: -scrollAmount,
+                        behavior: 'smooth'
+                    });
+                });
+
+                nextBtn.addEventListener('click', () => {
+                    carousel.scrollBy({
+                        left: scrollAmount,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Smooth header backdrop scroll effect
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.padding = '0.8rem 2rem';
+                    header.style.backgroundColor = 'rgba(7, 10, 19, 0.95)';
+                    header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+                } else {
+                    header.style.padding = '1.25rem 2rem';
+                    header.style.backgroundColor = 'var(--bg-glass)';
+                    header.style.boxShadow = 'none';
                 }
             });
-        });
-
-        document.querySelectorAll('.map-section').forEach((el) => {
-            el.style.opacity = 0;
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.8s ease-out';
-            observer.observe(el);
         });
     </script>
 </body>
